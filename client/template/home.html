@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StockFlow | Home</title>
+    
+    <link rel="stylesheet" href="../style/home.css">
+</head>
+
+<body>
+
+    <!-- Topbar -->
+    <header class="topbar">
+
+        <div class="logo">
+            StockFlow
+        </div>
+
+        <div class="breadcrumb">
+            Home
+        </div>
+
+    </header>
+
+
+    <!-- Page Layout -->
+    <div class="page-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <nav class="sidebar-nav">
+
+                <a href="home.html" class="nav-link active">
+                    Home
+                </a>
+
+                <a href="inventory.html" class="nav-link">
+                    Inventory
+                </a>
+
+                <a href="dashboard.html" class="nav-link">
+                    Dashboard
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <section class="page-header">
+                <h1>Welcome to StockFlow</h1>
+                <p>Manage your inventory easily.</p>
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="stats-container">
+
+                <div class="content-box" id="totalProducts">
+                    <h2>Total Products</h2>
+                    <p>120</p>
+                </div>
+
+                <div class="content-box" id="inventoryValue">
+                    <h2>Inventory Value</h2>
+                    <p>₹50,000</p>
+                </div>
+
+                <div class="content-box" id="lowStock">
+                    <h2>Low Stock</h2>
+                    <p>8</p>
+                </div>
+
+                <div class="content-box" id="outOfStock">
+                    <h2>Out of Stock</h2>
+                    <p>3</p>
+                </div>
+
+            </section>
+
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+
+                <h2>Quick Actions</h2>
+
+                <div class="actions-container">
+
+                    <a href="inventory.html" class="action-button primary">
+                        Add Product
+                    </a>
+
+                    <a href="inventory.html" class="action-button">
+                        View Inventory
+                    </a>
+
+                    <a href="dashboard.html" class="action-button">
+                        View Dashboard
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script type="module" src="../src/home.js"></script>
+
+
+</body>
+
+</html>

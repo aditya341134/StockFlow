@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StockFlow | Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+
+    <link rel="stylesheet" href="../style/dashboard.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         TOPBAR
+         ========================= -->
+
+    <header class="topbar">
+
+        <div class="logo">
+            StockFlow
+        </div>
+
+        <div class="breadcrumb">
+            Dashboard
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         PAGE LAYOUT
+         ========================= -->
+
+    <div class="page-layout">
+
+        <!-- =========================
+             SIDEBAR
+             ========================= -->
+
+        <aside class="sidebar">
+
+            <nav class="sidebar-nav">
+
+                <a href="home.html" class="nav-link">
+                    Home
+                </a>
+
+                <a href="inventory.html" class="nav-link">
+                    Inventory
+                </a>
+
+                <a href="dashboard.html" class="nav-link active">
+                    Dashboard
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- =========================
+             MAIN CONTENT
+             ========================= -->
+
+        <main class="main-content">
+
+            <!-- Page Header -->
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Dashboard</h1>
+
+                    <p>
+                        Monitor inventory performance and stock movement.
+                    </p>
+                </div>
+
+                <div class="dashboard-actions">
+
+                    <select id="dateRange" aria-label="Select date range">
+                        <option value="30">Last 30 Days</option>
+                        <option value="7">Last 7 Days</option>
+                        <option value="90">Last 90 Days</option>
+                    </select>
+
+                    <button
+                        type="button"
+                        id="exportReport"
+                        class="export-button"
+                    >
+                        ↓ Export Report
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 STATISTICS
+                 ========================= -->
+
+            <section class="stats-container">
+
+                <div class="content-box" id="totalProducts">
+
+                    <div class="card-header">
+                        <h2>Total Products</h2>
+                    </div>
+
+                    <p>120</p>
+
+                    <span class="card-change positive">
+                        ↑ +4.8% vs prev. period
+                    </span>
+
+                </div>
+
+
+                <div class="content-box" id="inventoryValue">
+
+                    <div class="card-header">
+                        <h2>Inventory Value</h2>
+                    </div>
+
+                    <p>₹50,000</p>
+
+                    <span class="card-change positive">
+                        ↑ +2.6% vs prev. period
+                    </span>
+
+                </div>
+
+
+                <div class="content-box" id="stockIn">
+
+                    <div class="card-header">
+                        <h2>Stock In</h2>
+                    </div>
+
+                    <p>486</p>
+
+                    <span class="card-change positive">
+                        ↑ +12% vs prev. period
+                    </span>
+
+                </div>
+
+
+                <div class="content-box" id="stockOut">
+
+                    <div class="card-header">
+                        <h2>Stock Out</h2>
+                    </div>
+
+                    <p>312</p>
+
+                    <span class="card-change negative">
+                        ↓ -3% vs prev. period
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 CHARTS
+                 ========================= -->
+
+            <section class="charts-container">
+
+                <!-- Stock Movement -->
+
+                <div class="chart stock-movement">
+
+                    <div class="chart-header">
+
+                        <div>
+                            <h2>Stock Movement</h2>
+
+                            <p>Last 30 Days</p>
+                        </div>
+
+                        <div class="chart-legend">
+
+                            <span>
+                                <i class="legend-dot stock-in"></i>
+                                Stock In
+                            </span>
+
+                            <span>
+                                <i class="legend-dot stock-out"></i>
+                                Stock Out
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="chart-body">
+                        <canvas id="stockMovementChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <!-- Inventory By Category -->
+
+                <div class="chart category-chart">
+
+                    <div class="chart-header">
+
+                        <div>
+                            <h2>Inventory by Category</h2>
+
+                            <p>Distribution of products</p>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-body">
+                        <canvas id="inventoryByCategoryChart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 LOWER DASHBOARD SECTION
+                 ========================= -->
+
+            <section class="dashboard-bottom">
+
+                <!-- Low Stock Products -->
+
+                <div class="dashboard-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Low Stock Products</h2>
+                            <p>Items that need attention</p>
+                        </div>
+
+                        <a href="inventory.html">
+                            View inventory →
+                        </a>
+
+                    </div>
+
+                    <div id="lowStockProducts">
+                        <!-- Populated by JavaScript -->
+                    </div>
+
+                </div>
+
+
+                <!-- Recent Stock Movements -->
+
+                <div class="dashboard-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Recent Stock Movements</h2>
+                            <p>Latest transactions</p>
+                        </div>
+
+                        <a href="inventory.html">
+                            View all →
+                        </a>
+
+                    </div>
+
+                    <div id="recentStockMovements">
+                        <!-- Populated by JavaScript -->
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script type="module" src="../src/dashboard.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,689 @@
+/* ==========================================
+   RESET
+   ========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    background: #f5f7fb;
+
+    color: #1f2937;
+
+    min-height: 100vh;
+}
+
+
+/* ==========================================
+   TOPBAR
+   ========================================== */
+
+.topbar {
+
+    height: 64px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 28px;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+}
+
+
+.logo {
+
+    font-size: 21px;
+
+    font-weight: 700;
+
+    color: #2563eb;
+
+    letter-spacing: -0.4px;
+}
+
+
+.breadcrumb {
+
+    margin-left: 28px;
+
+    padding-left: 28px;
+
+    border-left: 1px solid #e5e7eb;
+
+    color: #6b7280;
+
+    font-size: 14px;
+
+    font-weight: 500;
+}
+
+
+/* ==========================================
+   PAGE LAYOUT
+   ========================================== */
+
+.page-layout {
+
+    display: flex;
+
+    min-height: calc(100vh - 64px);
+}
+
+
+/* ==========================================
+   SIDEBAR
+   ========================================== */
+
+.sidebar {
+
+    width: 230px;
+
+    flex-shrink: 0;
+
+    background: #ffffff;
+
+    border-right: 1px solid #e5e7eb;
+
+    padding: 24px 14px;
+}
+
+
+.sidebar-nav {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+
+.nav-link {
+
+    display: flex;
+
+    align-items: center;
+
+    min-height: 44px;
+
+    padding: 0 14px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    color: #6b7280;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+
+.nav-link:hover {
+
+    background: #f3f4f6;
+
+    color: #111827;
+}
+
+
+.nav-link.active {
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   MAIN CONTENT
+   ========================================== */
+
+.main-content {
+
+    flex: 1;
+
+    padding: 36px;
+
+    min-width: 0;
+}
+
+
+/* ==========================================
+   PAGE HEADER
+   ========================================== */
+
+.page-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    margin-bottom: 28px;
+}
+
+
+.page-header h1 {
+
+    font-size: 28px;
+
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    color: #111827;
+
+    margin-bottom: 8px;
+}
+
+
+.page-header p {
+
+    color: #6b7280;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   FORM CONTAINER
+   ========================================== */
+
+.add-product-container {
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    padding: 30px;
+
+    max-width: 900px;
+
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+
+/* ==========================================
+   FORM
+   ========================================== */
+
+#addProductForm {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 24px;
+
+    row-gap: 22px;
+}
+
+
+/* ==========================================
+   FORM GROUP
+   ========================================== */
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+/* Description should span
+   the complete width */
+
+.form-group:has(textarea) {
+
+    grid-column: 1 / -1;
+}
+
+
+/* ==========================================
+   LABEL
+   ========================================== */
+
+.form-group label {
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #374151;
+}
+
+
+/* ==========================================
+   INPUT / SELECT / TEXTAREA
+   ========================================== */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+
+    width: 100%;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #111827;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* Input and select */
+
+.form-group input,
+.form-group select {
+
+    height: 44px;
+
+    padding: 0 13px;
+}
+
+
+/* Textarea */
+
+.form-group textarea {
+
+    padding: 12px 13px;
+
+    resize: vertical;
+
+    min-height: 110px;
+
+    line-height: 1.5;
+}
+
+
+/* Placeholder */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+
+    color: #9ca3af;
+}
+
+
+/* Focus */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+
+/* Disabled */
+
+.form-group input:disabled,
+.form-group select:disabled,
+.form-group textarea:disabled {
+
+    background: #f3f4f6;
+
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   MESSAGE
+   ========================================== */
+
+#formMessage {
+
+    grid-column: 1 / -1;
+
+    min-height: 20px;
+
+    font-size: 14px;
+
+    font-weight: 500;
+}
+
+
+/* ==========================================
+   FORM ACTIONS
+   ========================================== */
+
+.form-actions {
+
+    grid-column: 1 / -1;
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding-top: 8px;
+
+    border-top: 1px solid #e5e7eb;
+}
+
+
+/* ==========================================
+   CANCEL BUTTON
+   ========================================== */
+
+.cancel-button {
+
+    height: 42px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 0 18px;
+
+    border-radius: 8px;
+
+    border: 1px solid #d1d5db;
+
+    background: #ffffff;
+
+    color: #374151;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.cancel-button:hover {
+
+    background: #f9fafb;
+
+    border-color: #9ca3af;
+}
+
+
+/* ==========================================
+   SAVE BUTTON
+   ========================================== */
+
+.save-product-button {
+
+    height: 42px;
+
+    padding: 0 20px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.1s ease;
+}
+
+
+.save-product-button:hover {
+
+    background: #1d4ed8;
+}
+
+
+.save-product-button:active {
+
+    transform: translateY(1px);
+}
+
+
+.save-product-button:disabled {
+
+    background: #93c5fd;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* ==========================================
+   NUMBER INPUT
+   ========================================== */
+
+input[type="number"] {
+
+    appearance: textfield;
+}
+
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+
+    opacity: 1;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+
+        width: 200px;
+    }
+
+    .main-content {
+
+        padding: 28px;
+    }
+
+    .add-product-container {
+
+        max-width: 100%;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .topbar {
+
+        padding: 0 18px;
+    }
+
+
+    .breadcrumb {
+
+        margin-left: 18px;
+
+        padding-left: 18px;
+    }
+
+
+    .page-layout {
+
+        flex-direction: column;
+    }
+
+
+    .sidebar {
+
+        width: 100%;
+
+        border-right: none;
+
+        border-bottom: 1px solid #e5e7eb;
+
+        padding: 10px 14px;
+    }
+
+
+    .sidebar-nav {
+
+        flex-direction: row;
+
+        overflow-x: auto;
+    }
+
+
+    .nav-link {
+
+        white-space: nowrap;
+    }
+
+
+    .main-content {
+
+        padding: 22px 16px;
+    }
+
+
+    .page-header h1 {
+
+        font-size: 24px;
+    }
+
+
+    .add-product-container {
+
+        padding: 20px;
+    }
+
+
+    #addProductForm {
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+
+    .form-group:has(textarea) {
+
+        grid-column: auto;
+    }
+
+
+    #formMessage {
+
+        grid-column: auto;
+    }
+
+
+    .form-actions {
+
+        grid-column: auto;
+
+        justify-content: stretch;
+
+        flex-direction: column-reverse;
+    }
+
+
+    .cancel-button,
+    .save-product-button {
+
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 420px) {
+
+    .logo {
+
+        font-size: 18px;
+    }
+
+
+    .breadcrumb {
+
+        font-size: 13px;
+    }
+
+
+    .main-content {
+
+        padding: 18px 12px;
+    }
+
+
+    .add-product-container {
+
+        padding: 16px;
+    }
+
+}

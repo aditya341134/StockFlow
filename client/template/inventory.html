@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StockFlow | Inventory</title>
+
+    <link rel="stylesheet" href="../style/invetory.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         TOPBAR
+         ========================= -->
+
+    <header class="topbar">
+
+        <div class="logo">
+            StockFlow
+        </div>
+
+        <div class="breadcrumb">
+            Inventory
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         PAGE LAYOUT
+         ========================= -->
+
+    <div class="page-layout">
+
+        <!-- =========================
+             SIDEBAR
+             ========================= -->
+
+        <aside class="sidebar">
+
+            <nav class="sidebar-nav">
+
+                <a href="home.html" class="nav-link">
+                    Home
+                </a>
+
+                <a href="inventory.html" class="nav-link active">
+                    Inventory
+                </a>
+
+                <a href="dashboard.html" class="nav-link">
+                    Dashboard
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- =========================
+             MAIN CONTENT
+             ========================= -->
+
+        <main class="main-content">
+
+            <!-- Page Header -->
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Inventory</h1>
+
+                    <p>
+                        Manage products, stock levels and inventory information.
+                    </p>
+                </div>
+
+                <a href="add-product.html" class="add-product-button">
+                    + Add Product
+                </a>
+
+
+            </div>
+
+
+            <!-- =========================
+                 FILTER / SEARCH
+                 ========================= -->
+
+            <section class="filter-container">
+
+                <div class="search-wrapper">
+
+                    <span class="search-icon">⌕</span>
+
+                    <input type="text" id="searchProduct" placeholder="Search products, SKU, or category...">
+
+                </div>
+
+
+                <div class="filter-wrapper">
+
+                    <select id="searchByCategory" name="Product" aria-label="Filter by category">
+                        <option value="">All Categories</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Networking">Networking</option>
+                        <option value="Office Supplies">
+                            Office Supplies
+                        </option>
+                    </select>
+
+                </div>
+
+
+                <div class="filter-wrapper">
+
+                    <select id="searchByStatus" name="Status" aria-label="Filter by status">
+                        <option value="">All Statuses</option>
+                        <option value="InStock">In Stock</option>
+                        <option value="LowStock">Low Stock</option>
+                        <option value="OutOfStock">
+                            Out of Stock
+                        </option>
+                    </select>
+
+                </div>
+
+
+                <div class="filter-wrapper">
+
+                    <select id="searchBySupplier" name="Supplier" aria-label="Filter by supplier">
+                        <option value="">All Suppliers</option>
+                        <option value="TechSupply">TechSupply</option>
+                        <option value="OfficeMart">OfficeMart</option>
+                        <option value="PaperWorld">PaperWorld</option>
+                    </select>
+
+                </div>
+
+
+                <div class="filter-wrapper sort-wrapper">
+
+                    <select id="sortProducts" name="Sort" aria-label="Sort products">
+                        <option value="name-asc">
+                            Name A–Z
+                        </option>
+
+                        <option value="name-desc">
+                            Name Z–A
+                        </option>
+
+                        <option value="stock-asc">
+                            Stock: Low–High
+                        </option>
+
+                        <option value="stock-desc">
+                            Stock: High–Low
+                        </option>
+                    </select>
+
+                </div>
+
+
+                <button type="button" class="export-button" id="exportProducts">
+                    ↓ Export
+                </button>
+
+            </section>
+
+
+            <!-- =========================
+                 INVENTORY TABLE
+                 ========================= -->
+
+            <section class="inventory-table-container">
+
+                <div class="table-wrapper">
+
+                    <table class="inventory-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>
+                                    <input type="checkbox" id="selectAll" aria-label="Select all products">
+                                </th>
+
+                                <th>Product</th>
+                                <th>SKU</th>
+                                <th>Category</th>
+                                <th>Supplier</th>
+                                <th>Stock</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Updated</th>
+                                <th></th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="inventoryTableBody">
+
+                            <!--
+                                Product rows will be generated
+                                by invetory.js.
+                            -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Pagination -->
+
+                <div class="pagination">
+
+                    <span id="inventoryCount">
+                        Showing 0 products
+                    </span>
+
+                    <div class="pagination-controls" id="paginationControls">
+                        <!-- Buttons will be generated by JavaScript -->
+                    </div>
+
+                </div>
+
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script type="module" src="../src/invetory.js"></script>
+
+</body>
+
+</html>

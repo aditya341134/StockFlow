@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StockFlow | Add Product</title>
+
+    <link rel="stylesheet" href="../style/add-product.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         TOPBAR
+         ========================= -->
+
+    <header class="topbar">
+
+        <div class="logo">
+            StockFlow
+        </div>
+
+        <div class="breadcrumb">
+            Add Product
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         PAGE LAYOUT
+         ========================= -->
+
+    <div class="page-layout">
+
+
+        <!-- =========================
+             SIDEBAR
+             ========================= -->
+
+        <aside class="sidebar">
+
+            <nav class="sidebar-nav">
+
+                <a href="home.html" class="nav-link">
+                    Home
+                </a>
+
+
+                <a href="inventory.html" class="nav-link active">
+                    Inventory
+                </a>
+
+
+                <a href="dashboard.html" class="nav-link">
+                    Dashboard
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+
+        <!-- =========================
+             MAIN CONTENT
+             ========================= -->
+
+        <main class="main-content">
+
+
+            <div class="page-header">
+
+                <div>
+
+                    <h1>
+                        Add Product
+                    </h1>
+
+                    <p>
+                        Add a new product to your inventory.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 FORM
+                 ========================= -->
+
+            <section class="add-product-container">
+
+
+
+                <form id="addProductForm">
+
+
+                    <!-- Product Name -->
+
+                    <div class="form-group">
+
+                        <label for="productName">
+                            Product Name
+                        </label>
+
+                        <input type="text" id="productName" name="name" placeholder="Enter product name" required>
+
+                    </div>
+
+
+
+                    <!-- SKU -->
+
+                    <div class="form-group">
+
+                        <label for="productSKU">
+                            SKU
+                        </label>
+
+                        <input type="text" id="productSKU" name="sku" placeholder="SKU-1026" required>
+
+                    </div>
+
+
+
+                    <!-- Category -->
+
+                    <div class="form-group">
+
+                        <label for="productCategory">
+                            Category
+                        </label>
+
+                        <select id="productCategory" name="category" required>
+
+                            <option value="">
+                                Select category
+                            </option>
+
+                            <option value="Electronics">
+                                Electronics
+                            </option>
+
+                            <option value="Accessories">
+                                Accessories
+                            </option>
+
+                            <option value="Furniture">
+                                Furniture
+                            </option>
+
+                            <option value="Networking">
+                                Networking
+                            </option>
+
+                            <option value="Office Supplies">
+                                Office Supplies
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- Supplier -->
+
+                    <div class="form-group">
+
+                        <label for="productSupplier">
+                            Supplier
+                        </label>
+
+                        <select id="productSupplier" name="supplier" required>
+
+                            <option value="">
+                                Select supplier
+                            </option>
+
+                            <option value="TechSupply">
+                                TechSupply
+                            </option>
+
+                            <option value="OfficeMart">
+                                OfficeMart
+                            </option>
+
+                            <option value="PaperWorld">
+                                PaperWorld
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- Price -->
+
+                    <div class="form-group">
+
+                        <label for="productPrice">
+                            Price
+                        </label>
+
+                        <input type="number" id="productPrice" name="price" min="0" step="0.01" placeholder="449"
+                            required>
+
+                    </div>
+
+
+
+                    <!-- Stock -->
+
+                    <div class="form-group">
+
+                        <label for="productStock">
+                            Initial Stock
+                        </label>
+
+                        <input type="number" id="productStock" name="stock" min="0" placeholder="20" required>
+
+                    </div>
+
+
+
+                    <!-- Minimum Stock -->
+
+                    <div class="form-group">
+
+                        <label for="productMinStock">
+                            Minimum Stock
+                        </label>
+
+                        <input type="number" id="productMinStock" name="minStock" min="0" placeholder="5" required>
+
+                    </div>
+
+
+
+                    <!-- Unit -->
+
+                    <div class="form-group">
+
+                        <label for="productUnit">
+                            Unit
+                        </label>
+
+                        <select id="productUnit" name="unit" required>
+
+                            <option value="">
+                                Select unit
+                            </option>
+
+                            <option value="piece">
+                                Piece
+                            </option>
+
+                            <option value="box">
+                                Box
+                            </option>
+
+                            <option value="pack">
+                                Pack
+                            </option>
+
+                            <option value="kg">
+                                Kilogram
+                            </option>
+
+                            <option value="liter">
+                                Liter
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- Description -->
+
+                    <div class="form-group">
+
+                        <label for="productDescription">
+                            Description
+                        </label>
+
+                        <textarea id="productDescription" name="description" rows="4"
+                            placeholder="Enter product description"></textarea>
+
+                    </div>
+
+
+
+                    <!-- Active -->
+
+                    <input type="hidden" id="productActive" value="true">
+
+
+
+                    <!-- Messages -->
+
+                    <div id="formMessage" role="alert"></div>
+
+
+
+                    <!-- Buttons -->
+
+                    <div class="form-actions">
+
+                        <a href="inventory.html" class="cancel-button">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="save-product-button" id="saveProductButton">
+                            Add Product
+                        </button>
+
+                    </div>
+
+
+
+                </form>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+
+    <script type="module" src="../src/add-product.js"></script>
+
+</body>
+
+</html>
