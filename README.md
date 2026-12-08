@@ -1,87 +1,27 @@
-StockFlow
+StockFlow – Inventory Management System
 
-A Web-Based Inventory Management System
-
-StockFlow is a full-stack inventory management application designed to simplify product management, monitor stock availability, and track inventory movements through a centralized dashboard.
-
-The application provides an organized interface for managing inventory operations, monitoring stock levels, and gaining insights into inventory performance.
-
-Overview
-
-Managing inventory efficiently is essential for businesses to maintain optimal stock levels and avoid operational disruptions.
-
-StockFlow aims to address this by providing a centralized platform where users can manage products, monitor inventory statistics, identify low-stock items, and track stock movements.
-
-The application follows a client-server architecture, with a JavaScript-based frontend, a Python FastAPI backend, and MongoDB for data persistence.
+StockFlow is a web-based inventory management application built to simplify product management, monitor stock levels, and track inventory movements. It provides a centralized interface for managing inventory operations and monitoring stock performance.
 
 Features
-1. Home
-Centralized overview of inventory statistics.
-Quick access to inventory management functionality.
-Summary of important inventory information.
-2. Inventory Management
-View available inventory products.
-Search products using their SKU.
-Filter products by category.
-Filter products by stock status.
-Filter products by supplier.
-Monitor product availability and stock quantities.
-3. Add Product
-Add new products to the inventory.
-Submit product information to the backend.
-Store product records in MongoDB.
-Prevent duplicate SKU entries.
-4. Dashboard and Analytics
-Monitor total product count.
-View total inventory valuation.
-Track low-stock and out-of-stock products.
-Visualize inventory data using Chart.js.
-View inventory distribution by category.
-Monitor stock movement information.
-5. Stock Movement Tracking
-Maintain records of stock additions and removals.
-Track previous and updated stock quantities.
-Associate stock movements with individual products.
-Maintain transaction history.
+Inventory Management: View, search, and filter products by SKU, category, supplier, and stock status.
+Product Management: Add new products and maintain inventory records.
+Dashboard: Monitor key inventory statistics, including total products, inventory value, low-stock products, and out-of-stock products.
+Inventory Analytics: Visualize inventory distribution and stock-related information using interactive charts.
+Stock Movement Tracking: Maintain records of stock additions, removals, and inventory adjustments.
+Low Stock Monitoring: Identify products that require restocking.
 Technology Stack
-Layer	Technologies
+Component	Technology
 Frontend	HTML5, CSS3, JavaScript
 Data Visualization	Chart.js
 Backend	Python, FastAPI
 Database	MongoDB
-Database Driver	PyMongo (AsyncMongoClient)
+Database Driver	PyMongo
 ASGI Server	Uvicorn
-Version Control	Git, GitHub
-Project Architecture
-
-StockFlow follows a client-server architecture.
-
-text
-                 StockFlow
-                     |
-          +----------+----------+
-          |                     |
-       Client                 Server
-          |                     |
-    HTML / CSS / JS           FastAPI
-          |                     |
-    Chart.js UI              Database Layer
-                                |
-                             MongoDB
-
-Request Flow
-The user interacts with the frontend.
-JavaScript sends HTTP requests to the FastAPI backend.
-FastAPI processes requests and communicates with MongoDB.
-MongoDB returns the requested data.
-The backend sends JSON responses to the frontend.
-JavaScript updates the interface and renders visualizations.
 Project Structure
 text
 StockFlow/
 │
 ├── client/
-│   │
 │   ├── src/
 │   │   ├── add-product.js
 │   │   ├── app.js
@@ -102,7 +42,6 @@ StockFlow/
 │       └── inventory.html
 │
 ├── server/
-│   │
 │   ├── database/
 │   │   └── database.py
 │   │
@@ -112,32 +51,12 @@ StockFlow/
 ├── .gitignore
 └── README.md
 
-Directory Responsibilities
+Getting Started
 
-client/
-
-Contains the frontend application.
-
-src/ – JavaScript modules responsible for frontend functionality and API communication.
-style/ – CSS stylesheets for individual pages.
-template/ – HTML page templates.
-
-server/
-
-Contains the backend application.
-
-main.py – FastAPI application and API route definitions.
-database/ – MongoDB connection and database operations.
-requirements.txt – Python dependencies required by the backend.
-Installation and Setup
-
-Follow these instructions to run StockFlow locally.
+Follow the instructions below to set up and run StockFlow locally.
 
 Prerequisites
-
-Ensure the following software is installed:
-
-Python 3.10+
+Python 3.10 or later
 MongoDB Community Server
 Git
 Visual Studio Code (recommended)
@@ -151,9 +70,9 @@ Navigate to the project directory:
 bash
 cd StockFlow
 
-2. Install Backend Dependencies
+2. Install Dependencies
 
-Navigate to the server directory:
+Navigate to the backend directory:
 
 bash
 cd server
@@ -166,9 +85,9 @@ pip install -r requirements.txt
 
 3. Configure MongoDB
 
-Ensure that your MongoDB server is running locally.
+Ensure that MongoDB is installed and running locally.
 
-Current database connection:
+The application currently uses the following MongoDB connection:
 
 text
 mongodb://localhost:27017/
@@ -180,20 +99,19 @@ text
 stockflow
 
 
-The application uses the following collections:
+The application uses two primary collections:
 
-Collection	Responsibility
-products	Stores product and inventory information
-stock_movements	Stores stock transaction history
+products – Stores product information and inventory details.
+stock_movements – Stores inventory transaction records.
 4. Start the Backend Server
 
-From the server directory, execute:
+From the server directory, run:
 
 bash
 uvicorn main:app --reload
 
 
-The backend will be available at:
+The backend server will start at:
 
 text
 http://127.0.0.1:8000
@@ -202,22 +120,11 @@ http://127.0.0.1:8000
 
 FastAPI provides interactive API documentation.
 
-Swagger UI:
-
-text
-http://127.0.0.1:8000/docs
-
-
-ReDoc:
-
-text
-http://127.0.0.1:8000/redoc
-
+Swagger UI: http://127.0.0.1:8000/docs
+ReDoc: http://127.0.0.1:8000/redoc
 6. Run the Frontend
 
-Open the project in Visual Studio Code.
-
-Use the Live Server extension to launch the frontend HTML pages.
+Open the project in Visual Studio Code and use the Live Server extension to launch the frontend.
 
 Start with:
 
@@ -225,80 +132,35 @@ text
 client/template/home.html
 
 
-Ensure the backend server and MongoDB are running before accessing features that require database connectivity.
+Ensure that the backend server and MongoDB are running before accessing application features that require database connectivity.
 
-API Reference
+API Endpoints
 
-The backend exposes REST API endpoints through FastAPI.
+The backend exposes the following REST API endpoints:
 
-General
-HTTP Method	Endpoint	Description
+Method	Endpoint	Description
 GET	/	API status
 GET	/health	Health check
-Inventory
-HTTP Method	Endpoint	Description
-GET	/inventory	Retrieve all active products
+GET	/home	Retrieve inventory statistics
+GET	/inventory	Retrieve all products
 GET	/inventory/searchProduct/{sku}	Search product by SKU
 GET	/inventory/searchByCategory/{category}	Filter products by category
 GET	/inventory/searchByStatus/{status}	Filter products by stock status
 GET	/inventory/searchBySupplier/{supplier}	Filter products by supplier
-POST	/inventory	Create a new product
-Dashboard
-HTTP Method	Endpoint	Description
-GET	/home	Retrieve inventory statistics
+POST	/inventory	Add a new product
 GET	/dashboard	Retrieve dashboard statistics
 GET	/dashboard/stock_movements	Retrieve stock movement records
-Database Design
-
-StockFlow currently uses MongoDB with two primary collections.
-
-Products Collection
-
-Stores inventory-related information, including:
-
-Product name
-SKU
-Category
-Supplier
-Price
-Available stock
-Minimum stock threshold
-Active status
-Stock Movements Collection
-
-Maintains a record of inventory transactions, including:
-
-Product SKU
-Product name
-Movement type
-Quantity
-Previous stock
-Updated stock
-Transaction reason
-Future Enhancements
-
-The following improvements are planned for future development:
-
+Future Improvements
 Product update and deletion functionality.
-Advanced inventory analytics.
+Advanced inventory analytics and reporting.
 Date-based stock movement filtering.
 Inventory report export.
 User authentication and authorization.
 Supplier management.
-Improved dashboard reporting.
-Enhanced validation and error handling.
-Contributing
-
-Contributions, suggestions, and improvements are welcome.
-
-For significant changes, please open an issue first to discuss the proposed modifications.
-
 Author
 
 Aditya
 
-GitHub: @aditya341134
+GitHub: aditya341134
 
-License
-
-This project is currently developed as a personal project. Licensing information will be added when a license is selected.
+If you find this project useful or interesting, consider giving the repository a star.
